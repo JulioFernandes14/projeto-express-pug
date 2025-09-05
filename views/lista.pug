@@ -1,0 +1,70 @@
+extends layout
+
+block content
+    header 
+        div.header-container
+            h1 Controle de gastos 
+            div.perfil
+                img(src=`/uploads/${usuario.caminhofoto}`)
+                span #{usuario.nome}
+                a(href="/login") Sair
+                    i.logout(data-lucide="log-out")
+
+    div.container-dashboard
+        if erro
+            .alert.alert-erro
+                i(data-lucide="x-circle")
+                span= erro
+        if sucesso
+            .alert.alert-sucesso
+                i(data-lucide="check-circle")
+                span= sucesso
+        script.
+            setTimeout(() => {
+                document.querySelectorAll('.alert-erro, .alert-sucesso').forEach(el => {
+                    el.remove();
+                });
+            }, 5000);
+
+        div.nova-transacao
+            form(action="/transacao", method="post")
+                input(type="hidden", name="usuario", value=`${JSON.stringify(usuario)}`)
+                button.nova-transacao 
+                    i.plus(data-lucide="plus")
+                    span Nova Transação 
+
+        nav 
+            form.transacoes-nav(method="post" action="/dashboard")
+                input(type="hidden", name="usuario", value=`${JSON.stringify(usuario)}`)
+                button.nav-link
+                    i.list(data-lucide="list")
+                    span Dashboard
+            a.transacoes-nav.ativo(href="/transacoes")
+                i.list(data-lucide="list")
+                span Transações
+        
+        div.historico 
+            h1 Histórico de Transações
+            span.sub-titulo Visualize e gerencie todas as suas transações
+            table 
+                thead 
+                    tr 
+                        th Tipo
+                        th Categoria
+                        th Descrição
+                        th Valor
+                        th Data
+                tbody 
+                    if transacoesFormatted.length
+                        each transacao in transacoesFormatted
+                            tr
+                                td(class=transacao.tipo === 'entrada' ? 'tipo-entrada' : 'tipo-saida')= transacao.tipo
+                                td= transacao.categoria
+                                td= transacao.descricao
+                                td(class=transacao.tipo === 'entrada' ? 'valor-entrada' : 'valor-saida')= `${transacao.tipo === 'entrada' ? '+' : '-'}${transacao.valor}`
+
+                                td= transacao.data
+                    else
+                        tr
+                            td(colspan="5") Nenhuma transação encontrada.
+

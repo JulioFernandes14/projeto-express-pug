@@ -1,0 +1,77 @@
+extends layout
+
+block content
+  header 
+    div.header-container
+        h1 Controle de gastos 
+        div.perfil
+            img(src=`/uploads/${usuario.caminhofoto}`)
+            span #{usuario.nome}
+            a(href="/login") Sair
+                i.logout(data-lucide="log-out")
+  .container
+    .card-form
+      .form-header
+        i.dolar(data-lucide="dollar-sign")
+        h1 Cadastro de transação
+        span.subtitulo-form Digite as informações da sua transação
+      form(action="/transacao/cadastrar" method='post')
+        .campo 
+          label(for="tipo") Tipo
+          select(name="tipo" id="tipo")
+            option(value="entrada") Entrada
+            option(value="saida") Saída
+        .campo
+          label(for="categoria") Categoria
+          select(name="categoria" id="categoria")
+            option(value="moradia") Moradia
+            option(value="transporte") Transporte
+            option(value="alimentacao") Alimentação
+            option(value="lazer") Lazer
+            option(value="saude") Saúde
+            option(value="outros") Outros
+        .campo 
+          label(for="valor") Valor 
+          input(type="number", name="valor", placeholder="Valor da transação")
+        .campo 
+          label(for="descricao") Descrição 
+          textarea(name="descricao", placeholder="Digite uma descrição", rows='5')
+        input(type="hidden", name="usuario", value=`${JSON.stringify(usuario)}`)
+        button.btn-form(type="submit") Cadastrar Transação
+      form(action="/dashboard", method="post")
+        input(type="hidden", name="usuario", value=`${JSON.stringify(usuario)}`)
+        button.retornar Retornar
+    script.
+      const tipoSelect = document.getElementById('tipo');
+      const categoriaSelect = document.getElementById('categoria');
+
+      const categoriasEntrada = [
+        { value: 'salario', text: 'Salário' },
+        { value: 'freelance', text: 'Freelance' },
+        { value: 'investimentos', text: 'Investimentos' },
+        { value: 'outros', text: 'Outros' }
+      ];
+
+      const categoriasSaida = [
+        { value: 'moradia', text: 'Moradia' },
+        { value: 'transporte', text: 'Transporte' },
+        { value: 'alimentacao', text: 'Alimentação' },
+        { value: 'lazer', text: 'Lazer' },
+        { value: 'saude', text: 'Saúde' },
+        { value: 'outros', text: 'Outros' }
+      ];
+
+      function atualizarCategorias() {
+        const tipo = tipoSelect.value;
+        const categorias = tipo === 'entrada' ? categoriasEntrada : categoriasSaida;
+        categoriaSelect.innerHTML = '';
+        categorias.forEach(cat => {
+          const option = document.createElement('option');
+          option.value = cat.value;
+          option.text = cat.text;
+          categoriaSelect.appendChild(option);
+        });
+      }
+
+      tipoSelect.addEventListener('change', atualizarCategorias);
+      atualizarCategorias();

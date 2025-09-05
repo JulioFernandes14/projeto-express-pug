@@ -1,0 +1,21 @@
+extends layout
+
+block content
+  .container
+    .card-form
+      .form-header
+        i.dolar(data-lucide="dollar-sign")
+        h1 Controle de Gastos
+        span.subtitulo-form Faça login para acessar seu painel financeiro
+      form(action="/login" method='post')
+        .campo 
+          label(for="login") Email 
+          input(type="text", name="email", placeholder="Seu email")
+        .campo 
+          label(for="password") Senha 
+          input(type="password", name="senha", placeholder="Sua senha")
+        button.btn-form(type="submit") Entrar
+        if message
+          div.error=message
+        br
+        a.link(href="/cadastro") Primeiro Acesso

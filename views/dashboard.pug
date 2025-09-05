@@ -1,0 +1,98 @@
+extends layout
+
+block content
+    header 
+        div.header-container
+            h1 Controle de gastos 
+            div.perfil
+                img(src=`/uploads/${usuario.caminhofoto}`)
+                span #{usuario.nome}
+                a(href="/login") Sair
+                    i.logout(data-lucide="log-out")
+
+    div.container-dashboard
+        if erro
+            .alert.alert-erro
+                i(data-lucide="x-circle")
+                span= erro
+        if sucesso
+            .alert.alert-sucesso
+                i(data-lucide="check-circle")
+                span= sucesso
+        script.
+            setTimeout(() => {
+                document.querySelectorAll('.alert-erro, .alert-sucesso').forEach(el => {
+                    el.remove();
+                });
+            }, 5000);
+
+        div.nova-transacao
+            form(action="/transacao", method="post")
+                input(type="hidden", name="usuario", value=`${JSON.stringify(usuario)}`)
+                button.nova-transacao 
+                    i.plus(data-lucide="plus")
+                    span Nova Transação 
+
+        nav 
+            div.dashboard-nav.ativo
+                i.chart-column-decreasing(data-lucide="chart-column-decreasing")
+                span Dashboard
+            form.transacoes-nav(method="post" action="/transacao/lista")
+                input(type="hidden", name="usuario", value=`${JSON.stringify(usuario)}`)
+                button.nav-link
+                    i.list(data-lucide="list")
+                    span Transações
+
+        div.cards
+            div.card 
+                div.card-header
+                    span Saldo Atual
+                    i.dolar-card(data-lucide="dollar-sign")
+                div.card-content
+                    span= infos.saldo
+            div.card 
+                div.card-header
+                    span Total de Entradas
+                    i.trendingup-card(data-lucide="trending-up")
+                div.card-content
+                    span.entrada= infos.entrada
+            div.card 
+                div.card-header
+                    span Total de Saídas
+                    i.trendingdown-card(data-lucide="trending-down")
+                div.card-content
+                    span.saida= infos.saida
+
+        div.gastos
+            h2 Gastos por Categoria
+            div.gastos-dados
+                div.bar-container
+                    span.label Moradia
+                    div.bar-wrapper
+                        div.bar(style=`width: ${gastos.moradia}%; background-color: blue;`)
+                    span.valor= gastosFormatted.moradia
+                div.bar-container
+                    span.label Transporte
+                    div.bar-wrapper
+                        div.bar(style=`width: ${gastos.transporte}%; background-color: #2a9d90;`)
+                    span.valor= gastosFormatted.transporte
+                div.bar-container
+                    span.label Alimentação
+                    div.bar-wrapper
+                        div.bar(style=`width: ${gastos.alimentacao}%; background-color: green;`)
+                    span.valor= gastosFormatted.alimentacao
+                div.bar-container
+                    span.label Lazer
+                    div.bar-wrapper
+                        div.bar(style=`width: ${gastos.lazer}%; background-color: #f4a462;`)
+                    span.valor= gastosFormatted.lazer
+                div.bar-container
+                    span.label Saúde
+                    div.bar-wrapper
+                        div.bar(style=`width: ${gastos.saude}%; background-color: #E8C468;`)
+                    span.valor= gastosFormatted.saude
+                div.bar-container
+                    span.label Outros
+                    div.bar-wrapper
+                        div.bar(style=`width: ${gastos.outros}%; background-color: red;`)
+                    span.valor= gastosFormatted.outros

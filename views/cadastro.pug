@@ -1,0 +1,25 @@
+extends layout
+
+block content
+  div.container
+    div.card-form
+      div.form-header
+        i.dolar(data-lucide="dollar-sign")
+        h1 Controle de Gastos
+        span.subtitulo-form Faça seu cadastro para acessar seu painel financeiro
+      form(action="/cadastro" method='post' enctype="multipart/form-data")
+        .campo 
+          label(for="nome") Nome
+          input(type="text", name="nome" placeholder='Seu nome')
+        .campo 
+            label(for="login") Email 
+            input(type="text", name="email" placeholder='Seu email')
+        .campo 
+            label(for="password") Senha 
+            input(type="password", name="senha" placeholder='Sua senha')
+        .campo 
+            label(for="foto") Arquivo de foto 
+            input.input-foto(type="file", name="foto")
+
+        button.btn-form(type="submit") Cadastrar
+    
